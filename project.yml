@@ -1,0 +1,44 @@
+name: QuietFeed
+options:
+  deploymentTarget:
+    iOS: "16.4"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: YES
+    SUPPORTS_MACCATALYST: NO
+targets:
+  QuietFeed:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - target: QuietFeedExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hamzehbooks436.quietfeed
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  QuietFeedExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Native
+      - path: Extension
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hamzehbooks436.quietfeed.extension
+        INFOPLIST_FILE: Native/Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+schemes:
+  QuietFeed:
+    build:
+      targets:
+        QuietFeed: all

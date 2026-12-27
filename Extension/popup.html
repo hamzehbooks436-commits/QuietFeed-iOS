@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuietFeed</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="preferences.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header><img src="icon.png" alt="" width="38" height="38"><h1>QuietFeed</h1></header>
+  <form>
+    <fieldset>
+      <legend>Reels</legend>
+      <label>Block Reels<input type="checkbox" role="switch" name="blockReels"></label>
+      <label>Hide Reels tab<input type="checkbox" role="switch" name="hideReelsTab"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Discovery</legend>
+      <label>Hide Explore tab<input type="checkbox" role="switch" name="hideExplore"></label>
+      <label>Hide suggested posts<input type="checkbox" role="switch" name="hideSuggestions"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Feed &amp; messages</legend>
+      <label>Hide DMs<input type="checkbox" role="switch" name="hideMessages"></label>
+      <label>Hide stories<input type="checkbox" role="switch" name="hideStories"></label>
+      <label>Hide regular feed posts<input type="checkbox" role="switch" name="hidePosts"></label>
+    </fieldset>
+  </form>
+  <footer><span role="status">Saved on this device</span><button type="button">Reset</button></footer>
+</body>
+</html>

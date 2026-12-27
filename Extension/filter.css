@@ -1,0 +1,10 @@
+html[data-qf~="hideReelsTab"] [data-qf-tab="reels"],
+html[data-qf~="hideExplore"] [data-qf-tab="explore"],
+html[data-qf~="hideMessages"] [data-qf-tab="messages"],
+html[data-qf~="hideStories"] [data-qf-story],
+html[data-qf~="hideSuggestions"] [data-qf-suggested],
+html[data-qf~="hidePosts"] [data-qf-regular],
+html[data-qf~="blockReels"] [data-qf-reel],
+html[data-qf-redirect] body {
+  display: none !important;
+}

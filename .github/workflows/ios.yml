@@ -1,0 +1,46 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check scripts and plist
+        run: |
+          for script in Extension/*.js; do node --check "$script"; done
+          plutil -lint Native/Info.plist
+      - name: Generate Xcode project
+        run: |
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build app and embedded extension
+        run: |
+          xcodebuild -quiet -project QuietFeed.xcodeproj -scheme QuietFeed \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Verify and package for signing
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/QuietFeed.app Payload/
+          app=Payload/QuietFeed.app
+          ext="$app/PlugIns/QuietFeedExtension.appex"
+          test -x "$app/QuietFeed"
+          test -x "$ext/QuietFeedExtension"
+          lipo -verify_arch arm64 "$ext/QuietFeedExtension"
+          for asset in Extension/*; do cmp "$asset" "$ext/$(basename "$asset")"; done
+          plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Info.plist" | grep -Fx com.apple.Safari.web-extension
+          zip -qr QuietFeed-unsigned.ipa Payload
+          unzip -tq QuietFeed-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuietFeed-unsigned
+          path: QuietFeed-unsigned.ipa
+          if-no-files-found: error
