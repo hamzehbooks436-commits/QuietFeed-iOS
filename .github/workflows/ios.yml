@@ -36,7 +36,17 @@ jobs:
           test -x "$ext/QuietFeedExtension"
           lipo "$app/QuietFeed" -verify_arch arm64
           lipo "$ext/QuietFeedExtension" -verify_arch arm64
-          for asset in Extension/*; do cmp "$asset" "$ext/$(basename "$asset")"; done
+          for asset in Extension/*; do
+            packaged="$ext/$(basename "$asset")"
+            case "$asset" in
+              *.png)
+                # Xcode may recompress images when copying resources.
+                sips -g pixelWidth "$packaged" | grep -q 'pixelWidth: 128$'
+                sips -g pixelHeight "$packaged" | grep -q 'pixelHeight: 128$'
+                ;;
+              *) cmp "$asset" "$packaged" ;;
+            esac
+          done
           plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Info.plist" | grep -Fx com.apple.Safari.web-extension
           zip -qr QuietFeed-unsigned.ipa Payload
           unzip -tq QuietFeed-unsigned.ipa
