@@ -10,7 +10,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Check scripts and plist
@@ -34,12 +34,13 @@ jobs:
           ext="$app/PlugIns/QuietFeedExtension.appex"
           test -x "$app/QuietFeed"
           test -x "$ext/QuietFeedExtension"
-          lipo -verify_arch arm64 "$ext/QuietFeedExtension"
+          lipo "$app/QuietFeed" -verify_arch arm64
+          lipo "$ext/QuietFeedExtension" -verify_arch arm64
           for asset in Extension/*; do cmp "$asset" "$ext/$(basename "$asset")"; done
           plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Info.plist" | grep -Fx com.apple.Safari.web-extension
           zip -qr QuietFeed-unsigned.ipa Payload
           unzip -tq QuietFeed-unsigned.ipa
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: QuietFeed-unsigned
           path: QuietFeed-unsigned.ipa

@@ -14,7 +14,7 @@
     defaults,
     async watch(render) {
       const settings = { ...defaults };
-      let revision = 0;
+      const changed = new Set();
       const update = values => {
         for (const key of Object.keys(defaults)) {
           if (Object.hasOwn(values, key)) {
@@ -25,15 +25,19 @@
       };
       browser.storage.onChanged.addListener((changes, area) => {
         if (area !== "local") return;
-        revision++;
         const updates = {};
         for (const key of Object.keys(defaults)) {
-          if (changes[key]) updates[key] = changes[key].newValue;
+          if (changes[key]) {
+            changed.add(key);
+            updates[key] = changes[key].newValue;
+          }
         }
         update(updates);
       });
       const saved = await browser.storage.local.get(Object.keys(defaults));
-      if (!revision) update(saved);
+      // A popup edit can arrive while the initial read is in flight.
+      for (const key of changed) delete saved[key];
+      update(saved);
     }
   };
 })();

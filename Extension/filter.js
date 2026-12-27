@@ -7,7 +7,7 @@
   const post = 'article,[role="article"]';
   const nav = 'nav,header,footer,[role="navigation"],[role="tablist"]';
   const interactive = 'a,button,[role="button"],[role="tab"],[role="link"]';
-  const suggestion = /^(?:suggested (?:for you|posts?|accounts)|because you follow .+|suggéré(?:e)? pour vous|suggestions pour vous|publications suggérées|اقتراحات لك|مقترح(?:ة)? لك|منشورات مقترحة)$/iu;
+  const suggestion = /^(?:suggested (?:for you|posts?|accounts)|because you follow .+|suggéré(?:e)? pour vous|suggestions pour vous|publications suggérées|اقتراحات لك|مقترح(?:ة)? لك|منشورات مقترحة|مقترحات لك|مقترَح لك)$/iu;
   const labelSelector = 'span,h2,h3,[role="heading"],[aria-label],strong,small';
   let settings;
   let currentPath;
@@ -49,9 +49,9 @@
   function classifyControl(control) {
     const anchor = control.closest("a[href]");
     const path = anchor ? pathOf(anchor) : "";
-    const label = (control.getAttribute("aria-label") ||
-      control.querySelector("svg[aria-label]")?.getAttribute("aria-label") || "").trim();
     const target = anchor || control;
+    const label = (target.getAttribute("aria-label") ||
+      target.querySelector("svg[aria-label]")?.getAttribute("aria-label") || "").trim();
     const isNav = target.closest(nav) || target.matches('[role="tab"]') ||
       (!target.closest(post + ',[role="dialog"]') && !messagesPath.test(currentPath));
     let tab;
@@ -80,8 +80,8 @@
     const reel = eligible && ([...links].some(link => !link.closest('figcaption,[data-caption],blockquote') &&
       link.closest(post) === article && reelPath.test(pathOf(link))) ||
       !!article.querySelector('header [aria-label="Reel" i], header [aria-label="Reels" i], [aria-label="Reel video" i]'));
-    const suggested = feed && [...article.querySelectorAll(labelSelector)].some(element =>
-      !element.closest('figcaption,[data-caption],blockquote') && isSuggestion(element));
+    const suggested = feed && (isSuggestion(article) || [...article.querySelectorAll(labelSelector)].some(element =>
+      !element.closest('figcaption,[data-caption],blockquote') && isSuggestion(element)));
     mark(article, "data-qf-reel", reel);
     mark(article, "data-qf-suggested", suggested);
     mark(article, "data-qf-regular", feed && !suggested && !reel);
@@ -106,12 +106,15 @@
       const owner = root.closest?.(post);
       if (owner) articles.add(owner);
       scan(root, post, article => articles.add(article));
-      scan(root, '[aria-label="Stories" i],[aria-label="القصص"],[aria-label="Stories tray" i]', tray => {
-        if (!tray.matches(interactive)) mark(tray, "data-qf-story", true);
+      scan(root, '[aria-label="Stories" i],[aria-label="القصص"],[aria-label="Stories tray" i],[data-qf-story]', tray => {
+        if (!tray.matches(interactive)) {
+          mark(tray, "data-qf-story", /^(stories|stories tray|القصص)$/i.test(tray.getAttribute("aria-label")));
+        }
       });
       scan(root, 'section,[role="region"]', section => {
         const heading = section.querySelector('h2,h3,[role="heading"]');
-        const group = currentPath === "/" && heading && !heading.closest(post) && isSuggestion(heading);
+        const group = currentPath === "/" && heading && !heading.closest(post) &&
+          heading.closest('section,[role="region"]') === section && isSuggestion(heading);
         mark(section, "data-qf-suggested", group);
       });
     }
@@ -145,7 +148,7 @@
         schedule(record.target.closest(interactive) || record.target);
       } else {
         const parent = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-        const owner = parent?.closest(post + ',h2,h3,[role="heading"]');
+        const owner = parent?.closest(post) || parent?.closest('h2,h3,[role="heading"]');
         if (owner) schedule(owner);
         if (owner?.matches('h2,h3,[role="heading"]')) {
           const section = owner.closest('section,[role="region"]');
