@@ -7,6 +7,8 @@ body { margin: 0; padding: 15px; width: min(336px, 100vw); background: var(--bg)
 header, label, footer { display: flex; align-items: center; gap: 10px; }
 img { border-radius: 10px; }
 h1 { margin: 0; font-size: 23px; letter-spacing: -.7px; }
+.reels { padding: 12px; background: var(--row); border-radius: 13px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.reels strong { display: block; color: var(--accent); font-size: 15px; margin-bottom: 2px; }
 fieldset { padding: 0; margin: 15px 0 0; border: 0; }
 legend { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 0 6px 3px; }
 label { justify-content: space-between; background: var(--row); min-height: 46px; padding: 7px 12px; cursor: pointer; }

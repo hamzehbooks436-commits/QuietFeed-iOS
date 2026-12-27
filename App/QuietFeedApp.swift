@@ -17,7 +17,8 @@ struct QuietFeedApp: App {
                     VStack(alignment: .leading, spacing: 24) {
                         Label("Open Settings → Apps → Safari → Extensions. On older versions, Safari is directly in Settings.", systemImage: "gearshape")
                         Label("Turn on QuietFeed and allow access to instagram.com.", systemImage: "checkmark.circle")
-                        Label("Visit Instagram in Safari. Open the page menu and tap QuietFeed to adjust each filter.", systemImage: "switch.2")
+                        Label("Open the Safari page menu and tap QuietFeed to adjust your filters.", systemImage: "switch.2")
+                        Label("Reels stay blocked. Tap a shared Reel in a DM to watch just that video.", systemImage: "lock.fill")
                     }
                     .labelStyle(.titleAndIcon)
                     .lineSpacing(3)

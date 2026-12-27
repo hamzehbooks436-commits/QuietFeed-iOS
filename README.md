@@ -4,21 +4,27 @@ A lightweight Safari extension for Instagram on iPhone and iPad, starting with i
 
 [Download the unsigned IPA](https://github.com/hamzehbooks436-commits/QuietFeed-iOS/releases/latest/download/QuietFeed-unsigned.ipa) · [Build history](https://github.com/hamzehbooks436-commits/QuietFeed-iOS/actions/workflows/ios.yml)
 
+## Shared Reels
+
+Reels blocking is permanent while QuietFeed is enabled. The Reels tab and recognized Reel cards are hidden. Opening the viewer, a profile's Reels grid, a copied URL or a direct link outside a conversation returns you to Home. Reset only affects the five switches below.
+
+Tap an identifiable Reel link in an open DM conversation. QuietFeed opens a single video with Safari playback controls and a **Back to chat** button. It hides the surrounding feed, blocks swipe and keyboard navigation, and closes the viewer if Instagram changes the route, item or video source. Open the message again to watch it again after closing or reloading.
+
+QuietFeed requires a direct Reel link and an incoming message marker in a conversation. Your own shares, ambiguous senders, redirects and unverified media stay blocked. This can also hide genuine shares when Instagram omits the sender or link.
+
 ## Filters
 
 Open Safari's page menu on instagram.com and choose QuietFeed. Each switch works independently and takes effect in open Instagram tabs. Reset restores these defaults.
 
 | Switch | Default | Effect when enabled |
 | --- | --- | --- |
-| Block Reels | On | Redirect Reel pages to Home, prevent Reel link clicks and hide recognized Reel cards and shared previews. |
-| Hide Reels tab | On | Remove the Reels navigation shortcut. |
 | Hide Explore tab | On | Remove the Explore navigation shortcut. |
 | Hide suggested posts | On | Hide labeled recommendations in the home feed. |
 | Hide DMs | Off | Hide the messages shortcut and redirect direct-message pages to Home. |
 | Hide stories | Off | Hide the stories tray and block story pages. |
 | Hide regular feed posts | Off | Hide regular posts in the home feed. |
 
-The extension watches for new cards and in-page route changes. It uses links, accessible labels and visible suggestion labels, including English, Arabic and French variants. Instagram can change these cues. A Reel with no identifying link or label, or a recommendation with an unfamiliar label, may stay visible. Filtering occurs on the page, so Instagram may still download media.
+The extension follows in-page navigation and newly loaded posts. It uses Instagram links, visible labels, icons and media elements. Ambiguous feed videos may be hidden. Instagram can change its markup, which can affect detection.
 
 ## Install
 
@@ -35,10 +41,10 @@ Apple documents [signing for a physical device](https://developer.apple.com/docu
 
 ## Privacy
 
-Only the seven boolean switches are saved in extension-local storage. QuietFeed checks page elements in memory and sends no requests to a server. It has no analytics, account login, browsing history log or sync service. Instagram manages its own website data.
+Only the five filter preferences are saved locally. To open a shared video across a page load, the extension keeps the Reel code and return path in memory for one tab until claimed or for up to ten seconds. The viewer uses them until you leave. QuietFeed sends no messages, links, or analytics to an outside service. Instagram handles its own page and media requests.
 
 ## Build and tests
 
 The macOS workflow generates the Xcode project from `project.yml`, builds for iOS, checks both arm64 executables and compares the packaged scripts and styles with the source and checks the icon dimensions. It creates an unsigned IPA under the workflow artifacts.
 
-To run the local browser checks, install Playwright and its WebKit browser, then run `node tests/filters.cjs`. Use `node tests/filters.cjs --edge` for Microsoft Edge. The tests intercept requests with simulated pages and mock the extension storage API. They cover the popup, live changes, direct routes, dynamic posts and navigation.
+To run the local browser checks, install Playwright and its WebKit browser, then run `node tests/filters.cjs`. Use `node tests/filters.cjs --edge` for Microsoft Edge. The tests intercept requests with simulated pages and mock the extension storage API. They exercise the actual background handler, one-time handoff, viewer isolation, navigation, recycled videos and all five preferences on simulated pages.

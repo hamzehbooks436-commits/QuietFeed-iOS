@@ -1,10 +1,74 @@
-html[data-qf~="hideReelsTab"] [data-qf-tab="reels"],
+[data-qf-stop],
+[data-qf-shared] video,
+iframe[src*="instagram.com/reel" i],
 html[data-qf~="hideExplore"] [data-qf-tab="explore"],
 html[data-qf~="hideMessages"] [data-qf-tab="messages"],
 html[data-qf~="hideStories"] [data-qf-story],
 html[data-qf~="hideSuggestions"] [data-qf-suggested],
 html[data-qf~="hidePosts"] [data-qf-regular],
-html[data-qf~="blockReels"] [data-qf-reel],
+[data-qf-reel],
 html[data-qf-redirect] body {
   display: none !important;
+}
+
+
+/* Keep the original media element so Safari can play Instagram's blob sources.
+   No neighboring card, link, or feed control is exposed in this document. */
+html[data-qf-viewer], html[data-qf-viewer] body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  background: #101817 !important;
+}
+html[data-qf-viewer] body * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html[data-qf-viewer] [data-qf-parent] {
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  position: static !important;
+  z-index: auto !important;
+}
+html[data-qf-viewer] video[data-qf-single],
+html[data-qf-viewer] #qf-bar,
+html[data-qf-viewer] #qf-bar * {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+html[data-qf-viewer] video[data-qf-single] {
+  position: fixed !important;
+  inset: calc(60px + env(safe-area-inset-top)) 0 0 !important;
+  width: 100vw !important;
+  height: calc(100dvh - 60px - env(safe-area-inset-top)) !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  transform: none !important;
+  z-index: 2147483646 !important;
+  background: black !important;
+}
+html[data-qf-viewer] #qf-bar {
+  position: fixed !important;
+  inset: 0 0 auto !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  color: #c6e6dc;
+  font: 14px -apple-system, system-ui, sans-serif;
+  background: #101817;
+}
+html[data-qf-viewer] #qf-bar button {
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #aeeddc;
+  padding: 0 14px;
+  color: #093c33;
+  font: 600 15px -apple-system, system-ui, sans-serif;
 }

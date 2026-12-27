@@ -1,7 +1,5 @@
 (() => {
   const defaults = Object.freeze({
-    blockReels: true,
-    hideReelsTab: true,
     hideExplore: true,
     hideSuggestions: true,
     hideMessages: false,
